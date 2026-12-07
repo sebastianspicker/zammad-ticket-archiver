@@ -112,7 +112,7 @@ remain separate integration lanes and must not be inferred from this image smoke
 
 - Verify `/metrics` is protected when enabled.
 - Verify `STORAGE__ROOT` is writable by the service identity.
-- Execute one real archive run and confirm PDF plus sidecar.
+- Execute one real archive run and confirm the package: reading copy PDF, manifest and seal.
 - Confirm signing material and TSA settings in the target environment.
 - Confirm logs and internal ticket notes do not expose secrets.
 - Confirm admin routes return 404 when `admin.enabled=false`.

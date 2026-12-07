@@ -45,6 +45,12 @@ Validated service startup requires:
 - `zammad.api_token` / `ZAMMAD__API_TOKEN` (portable alias: `ZAMMAD_API_TOKEN`)
 - `storage.root` / `STORAGE__ROOT`
 - `zammad.webhook_hmac_secret` / `ZAMMAD__WEBHOOK_HMAC_SECRET`
+- `seal.pfx_path` / `SEAL__PFX_PATH` (and `SEAL__PFX_PASSWORD` if the PFX is encrypted)
+- `verify.trust_anchors_path` / `VERIFY__TRUST_ANCHORS_PATH`
+- `signing.timestamp.enabled=true` / `SIGNING__TIMESTAMP__ENABLED` and
+  `signing.timestamp.rfc3161.tsa_url` / `SIGNING__TIMESTAMP__RFC3161__TSA_URL`
+- a readable retention policy file at `retention.policy_path` / `RETENTION__POLICY_PATH`
+  (default `/etc/chronikwerk/retention.yaml`)
 
 ## Server
 
@@ -70,7 +76,7 @@ Validated service startup requires:
 | `workflow.trigger_tag` | `pdf:sign` | `WORKFLOW__TRIGGER_TAG` | Tag that requests archiving. |
 | `workflow.require_tag` | `true` | `WORKFLOW__REQUIRE_TAG` | Require the trigger tag before processing. |
 | `workflow.acknowledge_on_success` | `true` | `WORKFLOW__ACKNOWLEDGE_ON_SUCCESS` | Write a success note after archiving. |
-| `workflow.delivery_id_ttl_seconds` | `3600` | `WORKFLOW__DELIVERY_ID_TTL_SECONDS` | In-memory dedupe TTL for `X-Zammad-Delivery`. |
+| `workflow.delivery_id_ttl_seconds` | `3600` | `WORKFLOW__DELIVERY_ID_TTL_SECONDS` | Window setting for `X-Zammad-Delivery`. Deduplication itself is durable: the request journal rejects a repeated delivery ID as `duplicate_delivery`. Must be greater than `0` when `hardening.webhook.require_delivery_id` is enabled. |
 
 ## Fields
 
@@ -96,7 +102,7 @@ Validated service startup requires:
 | `storage.s3.object_lock_mode` | `COMPLIANCE` | `STORAGE__S3__OBJECT_LOCK_MODE` | `COMPLIANCE` or `GOVERNANCE`. |
 | `storage.s3.staging_retention_days` | `7` | `STORAGE__S3__STAGING_RETENTION_DAYS` | Retention given to objects before commit; 1 to 365. |
 | `storage.s3.access_key_id` | `null` (required for `s3`) | `STORAGE__S3__ACCESS_KEY_ID` | Capture identity key id; secret. |
-| `storage.s3.secret_access_key` | `null` (required for `s3`) | `STORAGE__S3__SECRET_ACCESS_KEY` | Capture identity secret; redacted.
+| `storage.s3.secret_access_key` | `null` (required for `s3`) | `STORAGE__S3__SECRET_ACCESS_KEY` | Capture identity secret; redacted. |
 
 ## PDF
 
@@ -254,6 +260,18 @@ zammad:
   webhook_hmac_secret: "CHANGE-ME-TO-A-RANDOM-32-BYTE-SECRET"
 storage:
   root: "/mnt/archive"
+seal:
+  pfx_path: "/etc/chronikwerk/secrets/seal.pfx"
+  pfx_password: "CHANGE-ME"
+verify:
+  trust_anchors_path: "/etc/chronikwerk/trust-anchors.pem"
+signing:
+  timestamp:
+    enabled: true
+    rfc3161:
+      tsa_url: "https://tsa.example.local/tsr"
+retention:
+  policy_path: "/etc/chronikwerk/retention.yaml"
 hardening:
   transport:
     allow_private_networks: true
@@ -266,6 +284,12 @@ ZAMMAD_ORIGIN=https://zammad.example.local
 ZAMMAD_API_TOKEN=CHANGE-ME
 ZAMMAD__WEBHOOK_HMAC_SECRET=CHANGE-ME-TO-A-RANDOM-32-BYTE-SECRET
 STORAGE__ROOT=/mnt/archive
+SEAL__PFX_PATH=/etc/chronikwerk/secrets/seal.pfx
+SEAL__PFX_PASSWORD=CHANGE-ME
+VERIFY__TRUST_ANCHORS_PATH=/etc/chronikwerk/trust-anchors.pem
+SIGNING__TIMESTAMP__ENABLED=true
+SIGNING__TIMESTAMP__RFC3161__TSA_URL=https://tsa.example.local/tsr
+RETENTION__POLICY_PATH=/etc/chronikwerk/retention.yaml
 ZAMMAD_ALLOW_PRIVATE_ORIGIN=true
 ```
 

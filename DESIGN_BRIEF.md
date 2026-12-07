@@ -6,9 +6,9 @@ Date: 2026-10-03.
 ## 1. Product summary
 
 Chronikwerk is a self-hosted Python service. It takes authenticated Zammad webhook events
-and, for each ticket, writes an archival PDF (PDF/UA target, German or English) with a JSON
-audit sidecar. It can add a PAdES signature and an RFC 3161 timestamp. It then reports the
-outcome back to Zammad as tags and an internal note. Archiving runs headless. The only
+and, for each ticket, writes a sealed preservation package with archival PDF reading copies (PDF/UA
+target, German or English) and a manifest. It can add a PAdES signature and an RFC 3161 timestamp. It then
+reports the outcome back to Zammad as tags and an internal note. Archiving runs headless. The only
 graphical surface is an optional, feature-flagged **administration application**. It is
 server-rendered with Jinja, uses dependency-free TypeScript, and is shipped as the packaged
 assets `admin.css`, `admin.js` and the brand mark. A static mock of it runs as a GitHub
@@ -29,7 +29,8 @@ Admin surfaces (all in scope):
 **Moment of value.** An operator opens the console during an incident. They need to know
 within seconds: is the process alive, is storage writable, is work piling up, what failed
 and why, and is a staged configuration waiting for a restart. A second moment comes when a
-failed ticket is reprocessed with full awareness that the PDF and sidecar may be overwritten.
+failed ticket is reprocessed with full awareness that it either resolves to the existing
+revision or creates a new one.
 
 ## 2. Audience
 

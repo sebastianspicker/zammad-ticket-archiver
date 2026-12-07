@@ -9,7 +9,7 @@ scheduled. Confirm completion with:
   success tag and does not by itself prove that optional PAdES signing ran
 - latest internal ticket note
 - service logs using `ticket_id`, `delivery_id`, or `request_id`
-- archive PDF and sidecar presence on disk
+- archive package (revision directory) presence on disk
 
 ## Why do I get `403 forbidden` on `/ingest`?
 

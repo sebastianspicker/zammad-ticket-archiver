@@ -76,7 +76,7 @@ custom payload must contain `ticket.id` or `ticket_id`.
 6. Confirm the internal Chronikwerk note.
 
 `pdf:signed` is the retained workflow success tag and does not prove that optional PAdES
-signing ran. Verify signatures from the PDF and audit sidecar.
+signing ran. Verify signatures from the reading copy PDF and the manifest seal.
 
 ## Common issues
 

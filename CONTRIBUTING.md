@@ -102,7 +102,7 @@ Never commit:
 
 - `.env` files or local YAML overrides;
 - API, HMAC, bearer, PFX, or timestamp credentials;
-- real ticket payloads, PDFs, sidecars, or production logs;
+- real ticket payloads, PDFs, archive packages, or production logs;
 - administration state and configuration revisions;
 - local reports, browser profiles, virtual environments, caches, or test output.
 

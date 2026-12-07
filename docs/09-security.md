@@ -27,7 +27,7 @@ flowchart LR
 - `SIGNING__TIMESTAMP__RFC3161__USER`
 - `SIGNING__TIMESTAMP__RFC3161__PASSWORD`
 - `ADMIN__ACCESS_TOKEN`
-- archived PDFs and audit sidecars
+- archived preservation packages (PDFs, manifests and seals)
 
 ## Implemented mitigations
 
@@ -59,7 +59,7 @@ not prevent someone with a valid body/signature from submitting that body under 
 - Path segments are validated and deterministically sanitized.
 - Final paths stay confined under `storage.root`.
 - Symlinks under the storage root are rejected.
-- PDF and sidecar writes are atomic.
+- Package writes are atomic: objects are staged, then published with one rename.
 
 Residual risk: filesystem behavior still depends on the mounted storage and the OS. The
 directory a ticket lands in is chosen by whoever can edit the archive fields in Zammad; keep
