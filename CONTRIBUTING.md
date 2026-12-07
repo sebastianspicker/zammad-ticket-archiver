@@ -1,5 +1,7 @@
 # Contributing
 
+> **This repository is archived.** It no longer accepts issues, pull requests or security reports, and no fixes will be released. You are welcome to fork it; see [ARCHIVE.md](ARCHIVE.md).
+
 ## Scope
 
 Keep each change focused on one behavior or documentation contract. Preserve the

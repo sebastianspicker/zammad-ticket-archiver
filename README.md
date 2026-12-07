@@ -1,8 +1,10 @@
 # Chronikwerk — Zammad Ticket Archiver
 
-Auditable Zammad ticket archives in PDF and JSON.
+Sealed, timestamped preservation packages for Zammad tickets, with PDF reading copies.
 
 > _Claude was used to polish and proof-read the code and documentation of this repository._
+
+> **Archived proof of concept.** This repository is no longer maintained and is provided "as is", without warranty or support. This project shows that Zammad tickets can be preserved as sealed, timestamped archive packages with PDF reading copies using open-source software, instead of buying a commercial archiving or records-management product. **Alternatives:** [Archivematica](https://www.archivematica.org/), [Zammad REST API](https://docs.zammad.org/en/latest/api/intro.html). See [Alternatives](#alternatives).
 
 <p>
   <img src="docs/assets/brand/chronikwerk-lockup.svg" alt="Chronikwerk" width="360">
@@ -10,9 +12,6 @@ Auditable Zammad ticket archives in PDF and JSON.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-blue.svg)](https://www.python.org/downloads/)
-[![Release stage: alpha candidate](https://img.shields.io/badge/release-alpha%20candidate-orange.svg)](RELEASE_STATUS.md)
-[![CI](https://github.com/sebastianspicker/zammad-ticket-archiver/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastianspicker/zammad-ticket-archiver/actions/workflows/ci.yml)
-[![Pages demo](https://github.com/sebastianspicker/zammad-ticket-archiver/actions/workflows/pages-demo.yml/badge.svg)](https://github.com/sebastianspicker/zammad-ticket-archiver/actions/workflows/pages-demo.yml)
 
 Chronikwerk records authenticated Zammad ticket events in a durable request journal, captures
 the source records and attachments, and builds sealed, timestamped preservation packages.
@@ -21,19 +20,21 @@ Reading copies include a PDF/A archive copy and a PDF/UA access copy; PDF signin
 <details>
 <summary>Status and limitations</summary>
 
-**Project status:** Chronikwerk is an independent experimental project for capturing and
-preserving Zammad ticket records. Developed independently alongside my main professional
-work. The work-in-progress alpha candidate is a starting point for evaluation and
-adaptation, not a ready-to-use archival product. Live Zammad behavior and preservation
-requirements still need qualification; begin with disposable test records.
+**Project status: archived proof of concept.** This project shows that Zammad tickets can
+be preserved as sealed, timestamped archive packages with PDF reading copies using
+open-source software, instead of buying a commercial archiving or records-management
+product. It is no longer maintained and is provided "as is". Review and test it before
+reuse; you are responsible for adapting it to your needs. Developed independently alongside
+my main professional work. Live Zammad behavior and preservation requirements were not
+qualified; begin with disposable test records.
 
 **Disclaimer.** Exported records, signatures and timestamps are not legal evidentiary
 certification or retention advice. Operators must determine applicable retention and access
 requirements, maintain backups and independently verify preservation outcomes before relying
 on the archive.
 
-Version `0.3.0a1` remains an unfrozen, unpublished alpha candidate. Evaluate with
-non-production data and read [release status](RELEASE_STATUS.md) before deployment.
+The last state is `0.3.0a1`; formats are not stable. Use non-production data and read
+[release status](RELEASE_STATUS.md) before any deployment.
 
 </details>
 
@@ -100,7 +101,7 @@ Inspect the manifest, seal, timestamp and reading copies themselves. See the
 
 ## Current limits
 
-The alpha supports one process and one instance per journal. The journal and catalog are
+The last state supports one process and one instance per journal. The journal and catalog are
 persistent; admin sessions and process metrics have narrower, process-local lifetimes.
 
 - Only the filesystem archive store is implemented. S3 Object Lock, hold/disposal commands,
@@ -114,7 +115,7 @@ persistent; admin sessions and process metrics have narrower, process-local life
 - Tagged PDFs and browser tests alone do not establish PDF/UA or WCAG conformance.
 
 See [architecture](docs/01-architecture.md), [security](docs/09-security.md), and the
-[alpha evaluation guide](docs/alpha-release.md) for the remaining acceptance boundaries.
+[evaluation guide](docs/alpha-release.md) for the remaining acceptance boundaries.
 
 ## Requirements
 
@@ -299,6 +300,15 @@ The [documentation index](docs/README.md) links every maintained reference. Popu
 - [Administration frontend](docs/admin-frontend.md)
 - [Release status](RELEASE_STATUS.md)
 - [Security policy](SECURITY.md)
+
+## Alternatives
+
+These maintained projects cover similar ground.
+
+| Project | What it is | Type | Link |
+|---|---|---|---|
+| Archivematica | Standards-based digital preservation system (OAIS) | open source | [archivematica.org](https://www.archivematica.org/) |
+| Zammad REST API | Export tickets and articles for your own archive process | built-in | [docs.zammad.org](https://docs.zammad.org/en/latest/api/intro.html) |
 
 ## License
 

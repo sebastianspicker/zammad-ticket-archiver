@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Python package versions use PEP 440 (for example, `0.3.0a1`), while Git prerelease
 tags use the public form `v0.3.0-alpha.1`.
 
+## [Archived] - 2026-12-07
+
+- Archived. The repository is no longer maintained; see ARCHIVE.md.
+
 ## [Unreleased]
 
 ### Added

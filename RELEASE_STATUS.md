@@ -1,5 +1,7 @@
 # Public alpha status
 
+> Written before the repository was archived. No further release will be made.
+
 ## Candidate
 
 | Field | Current value |
