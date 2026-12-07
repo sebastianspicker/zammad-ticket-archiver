@@ -52,7 +52,7 @@ tags use the public form `v0.3.0-alpha.1`.
   `verify.trust_anchors_path`, `retention.policy_path`, `storage.backend`,
   `storage.filesystem.worm_enforced`, `storage.s3.*`, `reconcile.*`, `fixity.cycle_days`,
   `alerts.webhook_url` and `renewal.lead_days`. The `reconcile`, `fixity`, `alerts` and `renewal`
-  settings and `storage.backend=s3` have no effect yet (see ALPHA_KNOWN_ISSUES.md).
+  settings and `storage.backend=s3` have no effect.
 
 ### Changed
 - `admission.max_pending` defaults to `1000` (was `100`).
